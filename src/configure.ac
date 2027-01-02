@@ -3849,7 +3849,13 @@ int main()
     ])
   ])
 
-if test "x$vim_cv_tgetflag" = "xzero" ; then
+dnl A tgetent() that returns zero for an unknown terminal (the normal case)
+dnl also returns zero when "dumb" is simply missing from the terminfo
+dnl database.  So a zero above only indicates the HP-UX "true is zero"
+dnl convention when tgetent() returns non-zero for an unknown terminal;
+dnl otherwise default to the normal "true is one".
+if test "x$vim_cv_tgetflag" = "xzero" \
+    -a "x$vim_cv_tgetent" = "xnon-zero" ; then
   AC_DEFINE(TGETFLAG_TRUE, 0)
 else
   AC_DEFINE(TGETFLAG_TRUE, 1)

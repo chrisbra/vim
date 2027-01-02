@@ -33,6 +33,13 @@
 #  include <termcap.h>
 # endif
 
+// Value tgetflag() returns for a flag that is present and true.  Normally 1,
+// but configure may find it is 0 on some HP-UX 11 systems.  Builds that set
+// HAVE_TGETENT without configure (e.g. VMS and Amiga) use the normal value.
+# ifndef TGETFLAG_TRUE
+#  define TGETFLAG_TRUE 1
+# endif
+
 /*
  * A few linux systems define outfuntype in termcap.h to be used as the third
  * argument for tputs().

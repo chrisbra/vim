@@ -13961,7 +13961,8 @@ fi
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $vim_cv_tgetflag" >&5
 printf "%s\n" "$vim_cv_tgetflag" >&6; }
 
-if test "x$vim_cv_tgetflag" = "xzero" ; then
+if test "x$vim_cv_tgetflag" = "xzero" \
+    -a "x$vim_cv_tgetent" = "xnon-zero" ; then
   printf "%s\n" "#define TGETFLAG_TRUE 0" >>confdefs.h
 
 else
